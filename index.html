@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kojo Kasir — Aplikasi Kasir UMKM yang Sederhana & Hemat</title>
+<meta name="description" content="Kojo Kasir: aplikasi kasir (POS) untuk warung dan UMKM. Catat penjualan, kelola stok, cetak struk thermal, dan lihat laporan — langsung dari HP Android kamu. Gratis untuk mulai.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E20'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--brand:#1B5E20;--brand2:#2E7D32;--soft:#E8F5E9;--bg:#F7F8F9;--card:#fff;--line:#E4E7EA;--text:#1C2024;--muted:#5B6470;--amber:#F9A825}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  a{color:var(--brand);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+  nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text)}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  nav .links{display:flex;gap:24px;font-size:15px}
+  nav .links a{color:var(--muted);font-weight:600}
+  nav .links a:hover{color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--brand2);transform:translateY(-1px)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+  .btn.ghost:hover{background:var(--soft)}
+  .hero{padding:76px 0 60px;background:linear-gradient(180deg,var(--soft) 0%,var(--bg) 100%)}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .badge{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand2);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:42px;line-height:1.15;letter-spacing:-.5px;margin-bottom:16px}
+  h1 .hl{color:var(--brand)}
+  .sub{font-size:18px;color:var(--muted);max-width:520px;margin-bottom:28px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  .shot{background:linear-gradient(160deg,var(--brand) 0%,var(--brand2) 100%);border-radius:22px;padding:26px;color:#fff;box-shadow:0 24px 48px -20px rgba(27,94,32,.45)}
+  .shot .row{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-bottom:8px}
+  .shot .big{font-size:26px;font-weight:800;margin:6px 0 16px}
+  .shot .item{display:flex;justify-content:space-between;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  .shot .total{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.35);padding-top:10px;font-weight:800;font-size:16px;margin-top:10px}
+  .shot .tag{font-size:12px;opacity:.8;margin-top:16px;text-align:center}
+  section{padding:64px 0}
+  .kicker{color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
+  h2{font-size:30px;letter-spacing:-.3px;margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:36px;font-size:17px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .f .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+  .f h3{font-size:17px;margin-bottom:8px}
+  .f p{color:var(--muted);font-size:14.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
+  .s:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:22px;background:var(--brand);color:#fff;font-weight:800;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .s h3{font-size:17px;margin:8px 0 8px}
+  .s p{color:var(--muted);font-size:14.5px}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+  .p.hot{border:2px solid var(--brand);position:relative;box-shadow:0 18px 40px -18px rgba(27,94,32,.35)}
+  .p.hot .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
+  .p h3{font-size:16px;color:var(--muted)}
+  .p .price{font-size:34px;font-weight:800;margin:8px 0 2px}
+  .p .per{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .p ul{list-style:none;margin:0 0 24px;flex:1}
+  .p li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;color:var(--text)}
+  .p li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+  .faq{max-width:760px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:18px 22px}
+  summary{font-weight:700;cursor:pointer;font-size:16px}
+  details p{margin-top:12px;color:var(--muted);font-size:15px}
+  .band{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);border-radius:22px;color:#fff;padding:52px 48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+  .band h2{color:#fff;margin-bottom:8px}
+  .band p{opacity:.9;max-width:480px}
+  .band .btn{background:#fff;color:var(--brand)}
+  footer{border-top:1px solid var(--line);padding:38px 0;background:#fff}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:14px}
+  .foot .links{display:flex;gap:22px}
+  @media(max-width:860px){
+    .hero .grid,.features,.steps,.pricing{grid-template-columns:1fr}
+    h1{font-size:32px} .sub{font-size:16px}
+    nav .links{display:none}
+    .band{padding:36px 28px}
+    .shot{order:-1}
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><span class="mark">K</span>Kojo Kasir</a>
+    <div class="links">
+      <a href="#fitur">Fitur</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <a class="btn" href="#harga">Mulai Gratis</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="badge">🇮🇩 Dibuat untuk warung &amp; UMKM Indonesia</span>
+      <h1>Kasir warungmu, sekarang <span class="hl">rapi &amp; tercatat</span> di HP sendiri.</h1>
+      <p class="sub">Kojo Kasir mencatat penjualan, mengelola stok, mencetak struk thermal, dan menyusun laporan — tanpa perangkat mahal. Mulai gratis, berlangganan mulai Rp20 ribu/bulan.</p>
+      <div class="cta">
+        <a class="btn" href="#harga">Coba Gratis Sekarang</a>
+        <a class="btn ghost" href="#fitur">Lihat Fitur</a>
+      </div>
+      <p class="note">Segera tersedia di Google Play untuk Android.</p>
+    </div>
+    <div class="shot">
+      <div class="row"><span>Warung Bu Sari</span><span>17 Des 2026</span></div>
+      <div class="big">Struk #128</div>
+      <div class="item"><span>Kopi Susu × 2</span><span>Rp 30.000</span></div>
+      <div class="item"><span>Roti Bakar × 1</span><span>Rp 12.000</span></div>
+      <div class="item"><span>Mie Instan × 3</span><span>Rp 15.000</span></div>
+      <div class="total"><span>TOTAL</span><span>Rp 57.000</span></div>
+      <div class="tag">Cetak struk thermal via Bluetooth / WiFi — 3 detik.</div>
+    </div>
+  </div>
+</div>
+
+<section id="fitur">
+  <div class="wrap">
+    <p class="kicker">Fitur</p>
+    <h2>Semua yang kasir warung butuh, tanpa yang membingungkan</h2>
+    <p class="lead">Dirancang sederhana supaya pemilik dan kasir langsung bisa pakai tanpa pelatihan.</p>
+    <div class="features">
+      <div class="f"><div class="ic">🧾</div><h3>Kasir cepat</h3><p>Transaksi tunai &amp; non-tunai, hitung kembalian otomatis, pajak &amp; diskon per toko.</p></div>
+      <div class="f"><div class="ic">🖨️</div><h3>Struk thermal</h3><p>Cetak langsung ke printer thermal Bluetooth atau jaringan (ESC/POS) — struk 32 kolom rapi.</p></div>
+      <div class="f"><div class="ic">📦</div><h3>Stok otomatis</h3><p>Stok berkurang setiap penjualan, kas-masuk stok tercatat, peringatan produk habis.</p></div>
+      <div class="f"><div class="ic">📊</div><h3>Laporan jujur</h3><p>Laporan penjualan harian/bulanan, pengeluaran, produk terlaris, dan estimasi omzet — semuanya terpusat.</p></div>
+      <div class="f"><div class="ic">👥</div><h3>Multi kasir</h3><p>Undang kasir dengan hak akses khusus — kasir jualan, kamu yang pegang laporan dan pengaturan.</p></div>
+      <div class="f"><div class="ic">🖼️</div><h3>Foto produk</h3><p>Kasir tidak perlu hafal harga — foto produk tampil saat transaksi berjalan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">Cara mulai</p>
+    <h2>Tiga langkah, lima menit</h2>
+    <p class="lead">Tanpa perangkat tambahan. HP Android kamu + (opsional) printer thermal murah.</p>
+    <div class="steps">
+      <div class="s"><h3>Daftar &amp; buat toko</h3><p>Buat akun dengan email, kasih nama toko. Gratis langsung dapat kuota transaksi.</p></div>
+      <div class="s"><h3>Masukkan produk</h3><p>Tambah produk, harga, foto, dan stok awal. Stok jalan otomatis saat menjual.</p></div>
+      <div class="s"><h3>Jualan &amp; cetak struk</h3><p>Transaksi tercatat rapi, struk tercetak, laporan siap dilihat kapan saja.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <p class="kicker">Harga</p>
+    <h2>Jujur dan terjangkau — bukan "hubungi sales"</h2>
+    <p class="lead">Harga sama untuk semua, tanpa kontrak, tanpa minimal durasi. Upgrade dan berhenti kapan saja.</p>
+    <div class="pricing">
+      <div class="p">
+        <h3>Gratis</h3>
+        <div class="price">Rp 0</div>
+        <div class="per">selamanya</div>
+        <ul>
+          <li>1 toko per akun</li>
+          <li>10 transaksi tercatat</li>
+          <li>10 catatan pengeluaran</li>
+          <li>Struk &amp; laporan dasar</li>
+        </ul>
+        <a class="btn ghost" href="#kontak" style="justify-content:center">Mulai Sekarang</a>
+      </div>
+      <div class="p hot">
+        <span class="ribbon">Paling populer</span>
+        <h3>Berlangganan</h3>
+        <div class="price">Rp 20.000<span style="font-size:15px;font-weight:600;color:var(--muted)">/bln</span></div>
+        <div class="per">per toko, 30 hari</div>
+        <ul>
+          <li>Transaksi &amp; pengeluaran tanpa batas</li>
+          <li>Laporan penuh semua periode</li>
+          <li>Multi kasir + hak akses</li>
+          <li>Pembatalan kapan saja</li>
+        </ul>
+        <a class="btn" href="#kontak" style="justify-content:center">Langganan di App</a>
+      </div>
+      <div class="p">
+        <h3>Toko Tambahan</h3>
+        <div class="price">Rp 10.000</div>
+        <div class="per">sekali bayar per toko</div>
+        <ul>
+          <li>Buka cabang/warung baru</li>
+          <li>Sekali bayar, milik selamanya</li>
+          <li>Data tiap toko terpisah rapi</li>
+          <li>Kelola semuanya dari satu akun</li>
+        </ul>
+        <a class="btn ghost" href="#kontak" style="justify-content:center">Tambah Toko</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="kicker">FAQ</p>
+    <h2>Pertanyaan yang sering ditanya</h2>
+    <p class="lead">Belum ketemu jawabannya? Hubungi kami di bagian bawah.</p>
+    <div class="faq">
+      <details open><summary>Apakah benar-benar gratis untuk mulai?</summary><p>Ya. Setiap toko baru otomatis mendapat kuota gratis: 10 transaksi dan 10 catatan pengeluaran. Setelah itu kamu bisa lanjut berlangganan Rp20.000/bulan, atau tetap memakai data yang sudah tercatat.</p></details>
+      <details><summary>Perlu beli perangkat khusus?</summary><p>Tidak. Kojo Kasir jalan di HP Android biasa (Android 8+). Untuk cetak struk, kamu bisa pakai printer thermal Bluetooth atau WiFi umum di pasaran — pairing dari Setelan Android, selesai.</p></details>
+      <details><summary>Bagaimana kalau HP saya berganti?</summary><p>Login dengan email dan password yang sama di HP baru — semua data toko, produk, dan laporan tersimpan aman di cloud, bukan di memori HP.</p></details>
+      <details><summary>Apakah kasir bisa melihat laporan/omzet?</summary><p>Tidak. Kasir hanya bisa mencatat penjualan. Laporan, pengeluaran, produk, dan pengaturan toko hanya bisa diakses pemilik (owner). Role kasir bisa dicabut kapan saja.</p></details>
+      <details><summary>Bagaimana pembayaran langganan?</summary><p>Langganan dibeli langsung di dalam aplikasi melalui Google Play — aman dan bisa dikelola (perpanjang/batal) dari Play Store kamu.</p></details>
+      <details><summary>Data saya aman?</summary><p>Data tiap toko terisolasi dan hanya bisa dibaca anggota toko tersebut. Koneksi terenkripsi (HTTPS). Baca detailnya di <a href="/privacy-policy">Kebijakan Privasi</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Siap rapikan kasir warungmu?</h2>
+        <p>Mulai gratis hari ini. Kalau butuh bantuan atau ingin tanya dulu, email kami — dibalas oleh manusia (dan satu asisten AI yang rajin).</p>
+      </div>
+      <a class="btn" href="mailto:kemas.fadhli@podelz.net">✉️ kemas.fadhli@podelz.net</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo"><span class="mark">K</span>Kojo Kasir</div>
+    <div class="links">
+      <a href="/terms">Syarat &amp; Ketentuan</a>
+      <a href="/privacy-policy">Kebijakan Privasi</a>
+      <a href="mailto:kemas.fadhli@podelz.net">Kontak</a>
+    </div>
+    <div>© 2026 Kojo Kasir · kojo.biz.id</div>
+  </div>
+</footer>
+</body>
+</html>
